@@ -2,6 +2,7 @@
 #define VECTOR_VECTOR2_H
 #include <cmath>
 #include <iosfwd>
+#include <sstream>
 
 class vector2 {
     float x, y;
@@ -55,6 +56,28 @@ public:
 
     friend std::ostream &operator<<(std::ostream &os, const vector2 &v) {
         return os << '(' << v.x << ", " << v.y << ')';
+    }
+
+    friend std::istream &operator >>(std::istream &iss, vector2 &v) {
+        return iss >> v.x >> v.y;
+    }
+
+    operator std::string() {
+        std::ostringstream res;
+        res << '(' << x << ", " << y << ')';
+        return res.str();
+    }
+
+    vector2(const std::string &str) {
+        std::istringstream iss(str);
+        char brace1, comma, brace2;
+        int x, y;
+        iss >> brace1 >> x >> comma >> y >> brace2;
+        if (brace1 != '(' || brace2 != ')' || comma != ',') {
+            throw std::invalid_argument("Can't parse it to string");
+        }
+        this->x = x;
+        this->y = y;
     }
 };
 
